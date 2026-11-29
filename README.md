@@ -42,18 +42,13 @@ ToDo LifeStyle	Task management application	React, JavaScript
 Colored Clock	Interactive browser clock	HTML, CSS, JS
 GITHUB ACTIVITY
 
-<p align="center">
-<img src="https://github-readme-stats.vercel.app/api?username=8soulkeeper8&show_icons=true&hide_border=true&bg_color=101114&title_color=FFFFFF&text_color=92939B&icon_color=FFFFFF&count_private=true" height="165" alt="GitHub statistics" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=8soulkeeper8&layout=compact&hide_border=true&bg_color=101114&title_color=FFFFFF&text_color=92939B" height="165" alt="Top languages" />
-</p>
+
 
 CONTACT
 
-Available for freelance projects and collaboration.
-
-GitHub: @8soulkeeper8
-Portfolio: SOULKEEPER.DEV
-Telegram: Contact me
+GitHub: @8soulkeeper8<br>
+Portfolio: SOULKEEPER.DEV<br>
+Telegram: @soulkeeper8<br>
 
 <p align="center">
 <sub>SK DEV · Building digital products with purpose.</sub>
