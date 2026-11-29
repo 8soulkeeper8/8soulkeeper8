@@ -17,6 +17,7 @@ What I do:
 🛒 E-commerce Development
 💻 Custom Web Applications
 ⚙️ Automation & Digital Solutions
+
 TECH STACK
 
 Frontend
