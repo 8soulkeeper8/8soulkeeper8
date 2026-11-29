@@ -1,0 +1,1725 @@
+
+/* ========================================
+   SOULKEEPER.DEV
+   MAIN STYLESHEET
+   PART 1/3
+======================================== */
+
+
+/* ========================================
+   1. ROOT & RESET
+======================================== */
+
+:root {
+    --bg: #101114;
+    --bg-secondary: #141519;
+    --surface: #191a1f;
+    --surface-hover: #202127;
+
+    --text: #ffffff;
+    --text-secondary: #92939b;
+    --text-muted: #62636c;
+
+    --border: #2a2b31;
+    --border-hover: #44454e;
+
+    --accent: #ffffff;
+
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+
+    --container: 1200px;
+
+    --transition: 0.3s ease;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+
+body {
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: var(--font-main);
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+body.menu-open {
+    overflow: hidden;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+ul {
+    list-style: none;
+}
+
+
+::selection {
+    background: #ffffff;
+    color: #101114;
+}
+
+
+/* ========================================
+   2. GLOBAL LAYOUT
+======================================== */
+
+.container {
+    width: min(90%, var(--container));
+    margin: 0 auto;
+}
+
+
+.section {
+    padding: 120px 0;
+}
+
+
+.section-label {
+    display: inline-block;
+
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 22px;
+}
+
+
+.section-heading {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 50px;
+
+    margin-bottom: 55px;
+}
+
+
+.section-heading h2 {
+    font-family: var(--font-heading);
+
+    font-size: clamp(36px, 5vw, 58px);
+
+    font-weight: 600;
+    letter-spacing: -2px;
+
+    line-height: 1.1;
+}
+
+
+.section-heading h2 span {
+    color: var(--text-secondary);
+}
+
+
+.section-heading > p {
+    max-width: 390px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   3. HEADER
+======================================== */
+
+.header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+
+    background: rgba(16, 17, 20, 0.85);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+
+.header-inner {
+    height: 82px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.logo {
+    font-family: var(--font-heading);
+
+    font-size: 20px;
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+    white-space: nowrap;
+}
+
+
+.logo span {
+    color: var(--text-secondary);
+}
+
+
+.nav {
+    display: flex;
+
+    align-items: center;
+
+    gap: 35px;
+}
+
+
+.nav a {
+    position: relative;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: color var(--transition);
+}
+
+
+.nav a::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -7px;
+    left: 0;
+
+    width: 0;
+    height: 1px;
+
+    background: var(--text);
+
+    transition: width var(--transition);
+}
+
+
+.nav a:hover {
+    color: var(--text);
+}
+
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+
+.header-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+.language-switch {
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    padding: 7px 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all var(--transition);
+}
+
+
+.language-switch:hover {
+    color: var(--text);
+    border-color: var(--border-hover);
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+
+    width: 38px;
+    height: 38px;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.menu-toggle span {
+    width: 16px;
+    height: 1px;
+
+    background: var(--text);
+
+    transition: all var(--transition);
+}
+
+
+.menu-toggle.active span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+
+.menu-toggle.active span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
+
+/* ========================================
+   4. BUTTONS
+======================================== */
+
+.button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    min-height: 52px;
+
+    padding: 0 25px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+
+.button-primary {
+    background: var(--text);
+    color: var(--bg);
+}
+
+
+.button-primary:hover {
+    background: #dcdde0;
+    transform: translateY(-3px);
+}
+
+
+.button-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+
+.button-secondary:hover {
+    border-color: var(--text-secondary);
+    background: var(--surface);
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   5. HERO
+======================================== */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding-top: 150px;
+    padding-bottom: 80px;
+
+    position: relative;
+}
+
+
+.hero-content {
+    position: relative;
+}
+
+
+.hero-label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin-bottom: 35px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #a5d6a7;
+
+    box-shadow: 0 0 12px rgba(165,214,167,0.4);
+}
+
+
+.hero h1 {
+    max-width: 900px;
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(48px, 8vw, 100px);
+
+    line-height: 1.02;
+
+    font-weight: 600;
+
+    letter-spacing: -5px;
+
+    margin-bottom: 35px;
+}
+
+
+.hero h1 span {
+    display: block;
+
+    color: var(--text-secondary);
+}
+
+
+.hero-description {
+    max-width: 560px;
+
+    color: var(--text-secondary);
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    margin-bottom: 40px;
+}
+
+
+.hero-buttons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.hero-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 110px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+}
+
+
+
+/* ========================================
+   SOULKEEPER.DEV
+   MAIN STYLESHEET
+   PART 2/3
+======================================== */
+
+
+/* ========================================
+   6. PROJECTS
+======================================== */
+
+.projects {
+    background: var(--bg-secondary);
+}
+
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 55px 30px;
+}
+
+
+.project-card {
+    min-width: 0;
+}
+
+
+.project-image {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+}
+
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.7s cubic-bezier(.2,.7,.2,1),
+        opacity var(--transition);
+}
+
+
+.project-image:hover img {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+
+.project-number {
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    padding: 7px 11px;
+
+    background: rgba(16,17,20,0.8);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 4px;
+
+    color: white;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+
+.project-info {
+    padding-top: 22px;
+}
+
+
+.project-meta {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 13px;
+
+    color: var(--text-muted);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+}
+
+
+.project-info h3 {
+    font-family: var(--font-heading);
+
+    font-size: 25px;
+    font-weight: 600;
+
+    letter-spacing: -0.7px;
+
+    margin-bottom: 10px;
+}
+
+
+.project-info > p {
+    max-width: 470px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+
+.project-tags {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+
+.project-tags span {
+    padding: 6px 10px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 4px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+}
+
+
+.project-links {
+    display: flex;
+
+    gap: 22px;
+}
+
+
+.project-links a,
+.text-link {
+    color: var(--text);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    transition: color var(--transition);
+}
+
+
+.project-links a:hover,
+.text-link:hover {
+    color: var(--text-secondary);
+}
+
+
+.projects-footer {
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 70px;
+}
+
+
+.text-link {
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* ========================================
+   7. SERVICES
+======================================== */
+
+.services {
+    background: var(--bg);
+}
+
+
+.services-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+
+.service-card {
+    position: relative;
+
+    min-height: 280px;
+
+    padding: 35px;
+
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    background: transparent;
+
+    transition: background var(--transition);
+}
+
+
+.service-card:hover {
+    background: var(--surface);
+}
+
+
+.service-number {
+    position: absolute;
+
+    top: 30px;
+    right: 30px;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+
+.service-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    color: var(--text);
+
+    font-size: 22px;
+
+    margin-bottom: 30px;
+}
+
+
+.service-card h3 {
+    font-family: var(--font-heading);
+
+    font-size: 21px;
+    font-weight: 600;
+
+    letter-spacing: -0.5px;
+
+    margin-bottom: 12px;
+}
+
+
+.service-card p {
+    max-width: 390px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+
+.service-category {
+    color: var(--text-muted);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* ========================================
+   8. ABOUT
+======================================== */
+
+.about {
+    background: var(--bg-secondary);
+}
+
+
+.about-content {
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    gap: 100px;
+}
+
+
+.about-main {
+    max-width: 650px;
+}
+
+
+.about-main p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 2;
+
+    margin-bottom: 25px;
+}
+
+
+.about-main .about-highlight {
+    color: var(--text);
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(22px, 3vw, 32px);
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    letter-spacing: -0.8px;
+
+    margin-bottom: 30px;
+}
+
+
+.about-details {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.detail-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 25px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.detail-item:first-child {
+    border-top: 1px solid var(--border);
+}
+
+
+.detail-item span {
+    color: var(--text-muted);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    padding-top: 3px;
+}
+
+
+.detail-item p {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+
+/* ========================================
+   SOULKEEPER.DEV
+   MAIN STYLESHEET
+   PART 3/3
+======================================== */
+
+
+/* ========================================
+   9. CONTACT
+======================================== */
+
+.contact {
+    background: var(--bg);
+
+    padding-top: 130px;
+    padding-bottom: 110px;
+}
+
+
+.contact-content {
+    padding: 60px 0 85px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+.contact-content h2 {
+    font-family: var(--font-heading);
+
+    font-size: clamp(55px, 9vw, 105px);
+
+    font-weight: 600;
+
+    line-height: 1.02;
+
+    letter-spacing: -5px;
+
+    margin-bottom: 30px;
+}
+
+
+.contact-content h2 span {
+    color: var(--text-secondary);
+}
+
+
+.contact-content > p {
+    color: var(--text-secondary);
+
+    font-size: 15px;
+
+    margin-bottom: 35px;
+}
+
+
+.contact-button {
+    min-width: 230px;
+}
+
+
+.contact-links {
+    display: flex;
+
+    gap: 35px;
+
+    margin-top: 35px;
+}
+
+
+.contact-links a {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    transition: color var(--transition);
+}
+
+
+.contact-links a:hover {
+    color: var(--text);
+}
+
+
+/* ========================================
+   10. FOOTER
+======================================== */
+
+.footer {
+    background: var(--bg-secondary);
+
+    border-top: 1px solid var(--border);
+}
+
+
+.footer-inner {
+    min-height: 100px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.footer .logo {
+    font-size: 17px;
+}
+
+
+.footer p {
+    color: var(--text-muted);
+
+    font-size: 10px;
+}
+
+
+.back-to-top {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    transition: color var(--transition);
+}
+
+
+.back-to-top:hover {
+    color: var(--text);
+}
+
+
+
+/* ========================================
+   11. INITIAL HERO ANIMATIONS
+======================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-label {
+    animation: fadeUp 0.7s ease both;
+}
+
+.hero h1 {
+    animation: fadeUp 0.8s ease 0.1s both;
+}
+
+.hero-description {
+    animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.hero-buttons {
+    animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.hero-bottom {
+    animation: fadeUp 0.8s ease 0.4s both;
+}
+
+
+/* ========================================
+   12. TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --container: 900px;
+    }
+
+
+    .section {
+        padding: 95px 0;
+    }
+
+
+    .nav {
+        gap: 22px;
+    }
+
+
+    .hero h1 {
+        font-size: clamp(55px, 8vw, 80px);
+    }
+
+
+    .about-content {
+        gap: 55px;
+    }
+
+
+    .service-card {
+        min-height: 270px;
+        padding: 28px;
+    }
+
+}
+
+
+/* ========================================
+   13. MOBILE NAVIGATION
+======================================== */
+
+@media (max-width: 768px) {
+
+    .header-inner {
+        height: 72px;
+    }
+
+
+    .menu-toggle {
+        display: flex;
+    }
+
+
+    .nav {
+        position: fixed;
+
+        top: 72px;
+        left: 0;
+
+        width: 100%;
+        height: calc(100dvh - 72px);
+
+        padding: 45px 5%;
+
+        display: flex;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 30px;
+
+        background: var(--bg);
+
+        border-top: 1px solid var(--border);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-10px);
+
+        transition:
+            opacity var(--transition),
+            visibility var(--transition),
+            transform var(--transition);
+    }
+
+
+    .nav.active {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
+    }
+
+
+    .nav a {
+        font-family: var(--font-heading);
+
+        color: var(--text);
+
+        font-size: 27px;
+        font-weight: 500;
+    }
+
+
+    .nav a::after {
+        display: none;
+    }
+
+
+    .header-actions {
+        gap: 10px;
+    }
+
+
+    .section-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+
+    .section-heading > p {
+        max-width: 550px;
+    }
+
+
+    .hero {
+        min-height: 90vh;
+
+        padding-top: 140px;
+    }
+
+
+    .hero h1 {
+        font-size: clamp(48px, 10vw, 72px);
+
+        letter-spacing: -3px;
+    }
+
+
+    .hero-bottom {
+        margin-top: 75px;
+
+        gap: 15px;
+
+        flex-direction: column;
+    }
+
+
+    .about-content {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+}
+
+
+/* ========================================
+   14. SMALL MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 75px 0;
+    }
+
+
+    .container {
+        width: 90%;
+    }
+
+
+    .logo {
+        font-size: 17px;
+    }
+
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+
+    .section-heading h2 {
+        font-size: 38px;
+
+        letter-spacing: -1.5px;
+    }
+
+
+    .hero {
+        min-height: auto;
+
+        padding-top: 165px;
+        padding-bottom: 70px;
+    }
+
+
+    .hero-label {
+        font-size: 8px;
+
+        letter-spacing: 1.2px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .hero h1 {
+        font-size: clamp(43px, 11vw, 60px);
+
+        letter-spacing: -2.5px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .hero-description {
+        font-size: 14px;
+
+        margin-bottom: 30px;
+    }
+
+
+    .hero-buttons {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+
+    .button {
+        width: 100%;
+    }
+
+
+    .hero-bottom {
+        margin-top: 65px;
+
+        font-size: 8px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+
+    .project-info h3 {
+        font-size: 23px;
+    }
+
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .service-card {
+        min-height: 250px;
+
+        padding: 28px 22px;
+    }
+
+
+    .service-card h3 {
+        font-size: 20px;
+    }
+
+
+    .about-main .about-highlight {
+        font-size: 24px;
+    }
+
+
+    .contact-content {
+        padding: 45px 0 60px;
+    }
+
+
+    .contact-content h2 {
+        font-size: clamp(48px, 12vw, 70px);
+
+        letter-spacing: -3px;
+    }
+
+
+    .contact-content > p {
+        font-size: 13px;
+    }
+
+
+    .contact-links {
+        flex-wrap: wrap;
+
+        gap: 20px;
+    }
+
+
+    .footer-inner {
+        padding: 30px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 18px;
+    }
+
+}
+
+
+/* ========================================
+   15. VERY SMALL SCREENS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+
+    .logo {
+        font-size: 15px;
+    }
+
+
+    .language-switch {
+        padding: 6px 9px;
+    }
+
+
+    .contact-content h2 {
+        font-size: 45px;
+    }
+
+}
+
+
+/* ========================================
+   16. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+
+/* Scroll reveal */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ========================================
+   1. AMBIENT GLOW
+======================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 550px;
+    height: 550px;
+
+    top: 5%;
+    right: -10%;
+
+    background: radial-gradient(
+        circle,
+        rgba(120, 120, 145, 0.14) 0%,
+        rgba(80, 80, 110, 0.06) 45%,
+        transparent 70%
+    );
+
+    filter: blur(45px);
+
+    pointer-events: none;
+    z-index: -1;
+
+    animation: ambientGlow 14s ease-in-out infinite alternate;
+}
+
+@keyframes ambientGlow {
+
+    0% {
+        transform: translate(-30px, -20px) scale(0.9);
+    }
+
+    50% {
+        transform: translate(20px, 30px) scale(1.05);
+    }
+
+    100% {
+        transform: translate(50px, 50px) scale(1.15);
+    }
+
+}
+
+
+/* ========================================
+   2. SCROLL REVEAL
+======================================== */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    filter: blur(3px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2,.7,.2,1),
+        filter 0.8s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    filter: blur(0);
+}
+
+
+/* ========================================
+   3. INTERACTIVE BUTTONS
+======================================== */
+
+.button {
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.button span:last-child {
+    display: inline-block;
+
+    transition: transform 0.3s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button:hover span:last-child {
+    transform: translate(4px, -3px);
+}
+
+.button-primary:hover {
+    box-shadow: 0 8px 30px rgba(255,255,255,0.08);
+}
+
+.button-secondary:hover {
+    border-color: #777780;
+}
+
+
+/* ========================================
+   4. STATUS PULSE
+======================================== */
+
+.status-dot {
+    animation: statusPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+
+    0%, 100% {
+        opacity: 1;
+
+        box-shadow:
+            0 0 5px rgba(165,214,167,0.3),
+            0 0 10px rgba(165,214,167,0.1);
+    }
+
+    50% {
+        opacity: 0.65;
+
+        box-shadow:
+            0 0 12px rgba(165,214,167,0.8),
+            0 0 22px rgba(165,214,167,0.25);
+    }
+
+}
+
+
+/* ========================================
+   MOBILE OPTIMIZATION
+======================================== */
+
+@media (max-width: 600px) {
+
+    .hero::before {
+        width: 350px;
+        height: 350px;
+
+        right: -35%;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero::before,
+    .status-dot {
+        animation: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+
+    .button,
+    .button span:last-child {
+        transition: none;
+    }
+
+}
+
+
+/* ========================================
+   LANGUAGE TRANSITION
+======================================== */
+
+.language-animate {
+    animation: languageReveal 0.55s ease both !important;
+}
+
+@keyframes languageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .language-animate {
+        animation: none !important;
+    }
+}
+
+
+/* FULL IMAGE PREVIEW */
+
+.project-image img.full-preview {
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+    opacity: 1;
+    background: #191a1f;
+}
+
+.project-image:hover img.full-preview {
+    transform: scale(1.02);
+    opacity: 1;
+}
